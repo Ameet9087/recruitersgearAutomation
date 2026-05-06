@@ -126,6 +126,10 @@ public class ProfileTestNG extends baseClass{
 				
 				} else {
 				System.out.println("No job id are present");
+				
+				driver.findElement(By.xpath("//span[text()=\"Cancel\"]")).click();
+				
+				
 			}
 			
 			Thread.sleep(1000);

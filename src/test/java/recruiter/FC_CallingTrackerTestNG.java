@@ -2,6 +2,7 @@ package recruiter;
 
 import java.io.IOException;
 import java.time.Duration;
+import java.util.ArrayList;
 import java.util.List;
 
 
@@ -51,6 +52,7 @@ public class FC_CallingTrackerTestNG extends baseClass{
 		String PASSWORD = pfu.getDataFromPropertyFile("password");	
 		String URL="https://rg.157careers.in/Dashboard/12/Recruiters";
 		WebDriverWait w=new WebDriverWait(driver, Duration.ofSeconds(10));
+		JavascriptExecutor js = (JavascriptExecutor) driver;
 		
 		RecruiterGear r = new RecruiterGear(driver);
 		r.RecruiterPage(driver);
@@ -107,6 +109,19 @@ public class FC_CallingTrackerTestNG extends baseClass{
 				
 				String whatsupNumber = driver.findElement(By.name("alternateNumber")).getAttribute("value");
 				eu.writeDataInExcel("callingTracker",1, 3, whatsupNumber);
+				
+				Thread.sleep(1000);
+			    List<WebElement> get_skill = driver.findElements(By.xpath("//span[@class=\"ant-select-selection-item-content\"]"));	
+			    String texts = "";
+			    for (WebElement el : get_skill) {
+			    	if (!texts.isEmpty()) {
+			            texts += ", ";
+			        }
+			        texts += el.getText();
+
+			    }
+			    System.out.println("texts :"+texts);
+			    eu.writeDataInExcel("callingTracker",1, 28, texts);
 				
 				String source = driver.findElement(By.name("sourceName")).getAttribute("value");
 				eu.writeDataInExcel("callingTracker",1, 4, source);
@@ -230,6 +245,7 @@ public class FC_CallingTrackerTestNG extends baseClass{
 				String INTERVIEWDATE = eu.getDataFromExcel("src\\test\\resources\\Excel.xlsx", "callingTracker", 2, 26);
 				String INTERVIEWTIME = eu.getDataFromExcel("src\\test\\resources\\Excel.xlsx", "callingTracker", 2, 27);
 				//String CURRENTLY_WORKING=eu.getDataFromExcel("src\\test\\resources\\Excel.xlsx", "AddCandidate", 2, 22);
+				String SKILLS= eu.getDataFromExcel("src\\test\\resources\\Excel.xlsx", "callingTracker", 2, 28);
 				
 				//............UPDATE DATA IN THE FIELD FROM EXCEL SHEET...............
 				
@@ -249,6 +265,15 @@ public class FC_CallingTrackerTestNG extends baseClass{
 						WebElement whatsup_Number = driver.findElement(By.name("alternateNumber"));
 						whatsup_Number.clear();
 						whatsup_Number.sendKeys(WHATSUPNUMBER);
+						
+						
+						//enter skills
+					    Thread.sleep(1000);
+					    WebElement skill = driver.findElement(By.xpath("(//div[@class=\"setDisplayFlexForUpdateForm\"])[4]//div//div//span/span"));
+					    js.executeScript("arguments[0].click();",skill);
+					    Thread.sleep(500);
+					    WebElement active = driver.switchTo().activeElement();
+					    active.sendKeys(SKILLS);
 						
 						Thread.sleep(1000);
 					    WebElement sourceName = driver.findElement(By.name("sourceName"));
@@ -360,7 +385,8 @@ public class FC_CallingTrackerTestNG extends baseClass{
 						notice_Period.sendKeys(NOTICEPERIOD);
 						
 						
-						WebElement comm_Rating=driver.findElement(By.xpath("(//div[@class=\"setDisplayFlexForUpdateForm\"])[14]/select"));
+						WebElement comm_Rating=driver.findElement(By.xpath("(//div[@class=\"setDisplayFlexForUpdateForm\"])[15]/select"));
+						comm_Rating.click();
 						Thread.sleep(1000);
 						wdu.handleDropdown(comm_Rating, COMMRATING);				
 						
@@ -395,7 +421,7 @@ public class FC_CallingTrackerTestNG extends baseClass{
 						System.out.println(".......5.........");
 						
 						Thread.sleep(1000);
-						WebElement offer_Letter=driver.findElement(By.xpath("(//div[@class=\"update-calling-tracker-two-input-container\"])[5]/div/div/select"));
+						WebElement offer_Letter=driver.findElement(By.xpath("(//div[@class=\"update-calling-tracker-two-input-container\"])[6]/div/div/select"));
 						//w.until(ExpectedConditions.elementToBeClickable(offer_Letter));
 						//offer_Letter.click();
 						Thread.sleep(1000);
@@ -413,7 +439,8 @@ public class FC_CallingTrackerTestNG extends baseClass{
 						messageFor_TL.sendKeys(MESSAGEFORTL);
 						
 						Thread.sleep(1000);
-						WebElement status_Type=driver.findElement(By.xpath("(//div[@class=\"intresteddiv\"])/select"));
+						WebElement status_Type=driver.findElement(By.xpath("//div[@class=\"status-type-wrapper\"]/select[1]"));
+						//WebElement status_Type=driver.findElement(By.xpath("(//div[@class=\"intresteddiv\"])/select"));
 						//w.until(ExpectedConditions.elementToBeClickable(status_Type));
 						//status_Type.click();
 						Thread.sleep(1000);
@@ -454,7 +481,7 @@ public class FC_CallingTrackerTestNG extends baseClass{
 								break;
 							}
 						}
-						JavascriptExecutor js = (JavascriptExecutor) driver;
+						//JavascriptExecutor js = (JavascriptExecutor) driver;
 						
 						if (anyDisplayed) {
 							WebElement help = driver.findElement(By.className("update-tracker-popup-open-btn"));

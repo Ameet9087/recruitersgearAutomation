@@ -121,7 +121,7 @@ public class dataFlowOfAddCandidate extends baseClass{
 				String OFFER_LETTER = eu.getDataFromExcel("src\\test\\resources\\Excel.xlsx", "AddCandidate", 1, 17);
 				String STATUS_TYPE = eu.getDataFromExcel("src\\test\\resources\\Excel.xlsx", "AddCandidate", 1, 18);
 				String CURRENTLY_WORKING=eu.getDataFromExcel("src\\test\\resources\\Excel.xlsx", "AddCandidate", 1, 22);
-				
+				String SKILLS=eu.getDataFromExcel("src\\test\\resources\\Excel.xlsx", "AddCandidate", 1, 23);
 				
 				
 				//Scroll up to name field
@@ -177,6 +177,13 @@ public class dataFlowOfAddCandidate extends baseClass{
 			   Thread.sleep(1000);
 			   wdu.handleDropdown(job_id, JOB_ID);
 			   System.out.println(JOB_ID);
+			   
+			   Thread.sleep(1000);
+			    WebElement skill = driver.findElement(By.xpath("(//div[@class=\"setRequiredStarDiv\"])[4]//div//div//span/span"));
+			    js.executeScript("arguments[0].click();",skill);
+			    Thread.sleep(500);
+			    WebElement active = driver.switchTo().activeElement();
+			    active.sendKeys(SKILLS);
 			   
 			   //select location
 			   WebElement location = driver.findElement(By.name("currentLocation"));

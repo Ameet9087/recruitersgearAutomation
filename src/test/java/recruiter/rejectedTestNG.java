@@ -14,6 +14,8 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 import org.testng.asserts.SoftAssert;
+import org.openqa.selenium.NoSuchElementException;
+
 
 import CommonUtil.ExcelUtil;
 import CommonUtil.JavaUtil;
@@ -83,10 +85,14 @@ public class rejectedTestNG extends baseClass{
 		} else if(RecPageUrl.equals(URL)){
 			System.out.println("login successfull");
 			
-			WebElement InterviewAlert = driver.findElement(By.className("ant-modal-content"));
-			if (InterviewAlert.isDisplayed()){
-			WebElement ok = driver.findElement(By.xpath("//div[@class=\"ant-modal-footer\"]/button[2]"));
-			ok.click();
+			try {
+			    WebElement InterviewAlert = driver.findElement(By.className("ant-modal-content"));
+			    if (InterviewAlert.isDisplayed()) {
+			        WebElement ok = driver.findElement(By.xpath("//div[@class='ant-modal-footer']/button[2]"));
+			        ok.click();
+			    }
+			} catch (NoSuchElementException e) {
+			    System.out.println("Element not found: " + e.getMessage());
 			}
 			
 

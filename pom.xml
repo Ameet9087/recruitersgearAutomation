@@ -49,6 +49,13 @@
 			<artifactId>extentreports</artifactId>
 			<version>5.0.9</version>
 		</dependency>
+		
+		<dependency>
+ 			 <groupId>org.apache.logging.log4j</groupId>
+ 			 <artifactId>log4j-core</artifactId>
+ 			 <version>2.20.0</version>
+		</dependency>
+
 
 <dependency>
         <groupId>mysql</groupId>
@@ -98,6 +105,12 @@
     <version>3.7.0</version>
 </dependency>
 
+<!-- Add this dependency for HTML to PDF conversion -->
+<dependency>
+    <groupId>com.itextpdf</groupId>
+    <artifactId>html2pdf</artifactId>
+    <version>4.0.5</version>
+</dependency>
 
 	</dependencies>
 	<build>

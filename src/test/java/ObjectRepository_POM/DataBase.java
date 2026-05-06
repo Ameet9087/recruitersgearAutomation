@@ -87,16 +87,30 @@ public class DataBase {
 		ExcelView.click();
 		return new dataBaseExcelView(driver);
 	}
-	public dataBaseExcelView excelUploadSheet(WebDriver driver) throws InterruptedException {
-		ChooseExcel.sendKeys("C:\\Users\\hp\\git\\Recruiter\\Recruiter_Gears\\src\\test\\resources\\Calling_Tracker_Format (1).xlsx");
-		Thread.sleep(1000);
-		if (SheetCheckbox.isDisplayed()) {
-			SheetCheckbox.click();
-		}
-		Thread.sleep(500);
-		ExcelUpload.click();
-		return new dataBaseExcelView(driver);
+//	public dataBaseExcelView excelUploadSheet(WebDriver driver) throws InterruptedException {
+//		ChooseExcel.sendKeys("C:\\Users\\hp\\git\\Recruiter\\Recruiter_Gears\\src\\test\\resources\\Calling_Tracker_Format.xlsx");
+//		Thread.sleep(1000);
+//		if (SheetCheckbox.isDisplayed()) {
+//			SheetCheckbox.click();
+//		}
+//		Thread.sleep(500);
+//		ExcelUpload.click();
+//		return new dataBaseExcelView(driver);
+//	}
+	public dataBaseExcelView excelUploadSheet(WebDriver driver, String excelPath) throws InterruptedException {
+
+	    ChooseExcel.sendKeys(excelPath);
+	    Thread.sleep(1000);
+
+	    if (SheetCheckbox.isDisplayed()) {
+	        SheetCheckbox.click();
+	    }
+
+	    Thread.sleep(500);
+	    ExcelUpload.click();
+	    return new dataBaseExcelView(driver);
 	}
+
 	
 	public dataBaseExcelView shareLink(WebDriver driver) {
 		WebDriverWait w=new WebDriverWait(driver, Duration.ofSeconds(10));

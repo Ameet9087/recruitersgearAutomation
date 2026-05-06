@@ -337,9 +337,9 @@ public class sentProfileTestNG extends baseClass_TL{
 //								System.out.println("data send successfully");
 //							}
 							
-							//wait.until(ExpectedConditions.invisibilityOfElementLocated(By.xpath("//div[@class=\"loader-container\"]")));
+							wait.until(ExpectedConditions.invisibilityOfElementLocated(By.xpath("//div[@class=\"loader-container\"]")));
 							
-							wait.until(driver -> (Boolean) js.executeScript("return document.querySelector('.loader-container') === null;"));
+//							wait.until(driver -> (Boolean) js.executeScript("return document.querySelector('.loader-container') === null;"));
 
 							
 							WebElement toastmsg =driver.findElement(By.xpath("//div[@class=\"Toastify__toast-body\"]"));

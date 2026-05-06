@@ -116,10 +116,10 @@ public class jobDescriptionTestNG extends baseClass{
 					WebElement noOfPosition=driver.findElement(By.xpath("//b[text()=\"Number of Positions : \"]"));
 					js.executeScript("arguments[0].scrollIntoView();", noOfPosition);
 					
-					//scroll up to share video
+					//scroll up to JD template generator
 					Thread.sleep(1000);
-					WebElement shareVideo=driver.findElement(By.xpath("//div[text()=\" Search \"]"));
-					js.executeScript("arguments[0].scrollIntoView();", shareVideo);
+					WebElement element = driver.findElement(By.xpath("//div[text()=\"JD Template Generator\"]"));
+					js.executeScript("window.scrollTo(0, arguments[0].offsetTop);", element);
 					
 					//click on share button
 					Thread.sleep(1000);
@@ -158,7 +158,7 @@ public class jobDescriptionTestNG extends baseClass{
 	
 	}
 	
-	@Test(enabled = false)
+	@Test(enabled = true)
 	public void searchAndShareJobDescription() throws InterruptedException, IOException {
 		
 		JavascriptExecutor j=(JavascriptExecutor) driver;
@@ -216,9 +216,9 @@ public class jobDescriptionTestNG extends baseClass{
 			designation.sendKeys(search);
 			
 			//click on search button
-			Thread.sleep(500);
-			WebElement searchBtn = driver.findElement(By.xpath("//div[text()=\" Search \"]"));
-			searchBtn.click();
+//			Thread.sleep(500);
+//			WebElement searchBtn = driver.findElement(By.xpath("//div[text()=\" Search \"]"));
+//			searchBtn.click();             //SEARCH BUTTON REMOVED
 			
 			//wait for jd to display
 			List<WebElement> desg = driver.findElements(By.xpath("//div[text()=\"Data Analyst\"]"));
@@ -236,7 +236,12 @@ public class jobDescriptionTestNG extends baseClass{
 			
 			//scroll up to search button
 			Thread.sleep(1000);
-			js.executeScript("arguments[0].scrollIntoView();", searchBtn);
+			//js.executeScript("arguments[0].scrollIntoView();", searchBtn);
+			WebElement element = driver.findElement(By.xpath("//button[text()='JD Template Generator']"));
+			js.executeScript("window.scrollTo(0, arguments[0].offsetTop);", element);
+
+
+
 			
 			//click on share button
 			Thread.sleep(1000);
@@ -347,7 +352,7 @@ public class jobDescriptionTestNG extends baseClass{
 			
 			//scroll up to search option
 			Thread.sleep(1000);
-			WebElement search=driver.findElement(By.xpath("//div[text()=\" Search \"]"));
+			WebElement search=driver.findElement(By.xpath("//button[text()=\"JD Template Generator\"]"));
 			js.executeScript("arguments[0].scrollIntoView();", search);
 			
 			//click on share video button
@@ -389,7 +394,7 @@ public class jobDescriptionTestNG extends baseClass{
 	
 	}
 	
-	@Test(enabled = true)
+	@Test(enabled = false)
 	public void filterJobDescription() throws IOException, InterruptedException {
 		
 				JavascriptExecutor js=(JavascriptExecutor) driver;
@@ -439,7 +444,7 @@ public class jobDescriptionTestNG extends baseClass{
 					Thread.sleep(1000);
 					
 					//click on company name drop down 
-					WebElement CompanyDropdown = driver.findElement(By.xpath("(//button[@class=\"white-Btn\"])[2]"));
+					WebElement CompanyDropdown = driver.findElement(By.xpath("(//button[@class=\"white-Btn \"])[2]"));
 					//select one check box from the drop down
 					//wdu.handleDropdown(CompanyDropdown, "157 industries pvt ltd");
 					CompanyDropdown.click();
@@ -488,10 +493,10 @@ public class jobDescriptionTestNG extends baseClass{
 						WebElement noOfPosition=driver.findElement(By.xpath("//b[text()=\"Number of Positions : \"]"));
 						js.executeScript("arguments[0].scrollIntoView();", noOfPosition);
 						
-						//scroll up to search option
+						//scroll up to template generater
 						Thread.sleep(1000);
-						WebElement search=driver.findElement(By.xpath("//div[text()=\" Search \"]"));
-						js.executeScript("arguments[0].scrollIntoView();", search);
+						WebElement search = driver.findElement(By.xpath("//button[text()='JD Template Generator']"));
+						js.executeScript("window.scrollTo(0, arguments[0].offsetTop);", search);
 						
 						//click on share video button
 						Thread.sleep(1000);

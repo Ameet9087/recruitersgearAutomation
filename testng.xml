@@ -3,6 +3,10 @@
 
 <suite name="Parallel Test Suite" parallel="tests" thread-count="2">
 
+	<listeners>
+        <listener class-name="CommonUtil.listenerImplementation"/>
+    </listeners>
+    
     <test name="Team Performance Test">
         <classes>
             <class name="recruiter.ProfileTestNG">
@@ -18,6 +22,16 @@
             <class name="recruiter.ProfileTestNG">
                 <methods>
                     <include name="yourAttendance"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+    
+    <test name="Accuracy Test">
+        <classes>
+            <class name="recruiter.databaseUpdateNoListTestNG">
+                <methods>
+                    <include name="AccuracyOfCandidateinExcel"/>
                 </methods>
             </class>
         </classes>

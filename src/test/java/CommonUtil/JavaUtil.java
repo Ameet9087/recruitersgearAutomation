@@ -1,7 +1,9 @@
 package CommonUtil;
 
+import java.text.SimpleDateFormat;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.Date;
 import java.util.Random;
 
 public class JavaUtil {
@@ -21,7 +23,10 @@ public class JavaUtil {
 		return formattedDateTime;
 	}
 	
-	
+	public String getCurrentDateTime() {
+	    SimpleDateFormat sdf = new SimpleDateFormat("dd-MMM-yyyy hh:mm:ss a");
+	    return sdf.format(new Date());
+	}
 
 	
 }

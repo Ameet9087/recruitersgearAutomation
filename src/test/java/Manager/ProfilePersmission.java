@@ -20,6 +20,7 @@ import CommonUtil.WebDriverUtil;
 import CommonUtil.baseClass_M;
 import ObjectRepository_POM.Manager;
 import ObjectRepository_POM.loginPage;
+import ObjectRepository_POM.logoutPage;
 
 public class ProfilePersmission extends baseClass_M{
 
@@ -84,23 +85,70 @@ public class ProfilePersmission extends baseClass_M{
 						//driver.findElement(By.xpath("//div[text()=\"Send Clients Permission To Recruiter\"]"));
 						wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//div[text()=\"Send Clients Permission To Recruiter\"]")));
 						
-						List<WebElement> NoOfJobId = driver.findElements(By.xpath("//tr[@class=\"attendancerows\"]"));
+						// Get all job rows
+						List<WebElement> jobRows = driver.findElements(By.xpath("//tr[@class='attendancerows']"));
+						int totalRows = jobRows.size();
+						System.out.println("Number of job IDs present: " + totalRows);
+
+						// Find all checkboxes
+						List<WebElement> checkboxes = driver.findElements(By.xpath("//td[@class='tabledata']/input"));
+
+						int selectedCount = 0;
+						boolean anyEnabled = false;
 						
-						int idpresent=NoOfJobId.size();
-						System.out.println("number of job id present :"+idpresent);
+						for (int i = 0; i < checkboxes.size() && selectedCount < 2; i++) {
+						    WebElement checkbox = checkboxes.get(i);
+						    
+						    // Check if the checkbox is enabled and not already selected
+						    if (checkbox.isEnabled()) {
+						    	anyEnabled = true;
+						        if (!checkbox.isSelected()) {
+						            checkbox.click();
+						            selectedCount++;
+						            System.out.println("Selected checkbox at row " + (i + 1));
+						        } else {
+						            System.out.println("Row " + (i + 1) + ": Already shared (checkbox already selected)");
+						        }
+						    } else {
+						        System.out.println("Row " + (i + 1) + ": Checkbox is disabled");
+						    }
+						}
 						
-						for (int i = 1; i < 3 && i < idpresent; i++) {
-							List<WebElement> checkbox = driver.findElements(By.xpath("//td[@class=\"tabledata\"]/input"));
+						if (!anyEnabled) {
+						    driver.findElement(By.xpath("//span[text()=\"Cancel\"][1]")).click();
+						    
+						    
+						    System.out.println("All checkboxes are disabled. Cancel button clicked.");
+						    
+						    
+						    
+						}
+						
+						if(selectedCount!=0) {
+							//click on give permission
+							driver.findElement(By.xpath("//span[text()=\"Give Permission !\"]")).click();
 							
-							if (checkbox.get(i).isEnabled()) {
-								checkbox.get(i).click();
-								System.out.println("selected");
-							} else {
-								System.out.println(i+"Already Shared");
+							WebElement teamleader = driver.findElement(By.id("classforamit"));
+							wait.until(ExpectedConditions.visibilityOf(teamleader));
+							//if recruiter page is displayed 
+							if (teamleader.isDisplayed()) {
+								//select first team leader
+								driver.findElement(By.xpath("//div[@id=\"classforamit\"]//ul/li[1]//*[name()='svg']")).click();
 								
-								driver.findElement(By.xpath("//span[text()=\"Cancel\"]")).click();
+								//select first recruiter
+								Thread.sleep(1000);
+								WebElement recruiter=driver.findElement(By.xpath("//div[@id=\"classforamit\"]//ul/li[1]//input"));
+								wait.until(ExpectedConditions.visibilityOf(recruiter));
+								recruiter.click();
+								
+								//click OK
+								driver.findElement(By.xpath("//span[text()=\"OK\"]")).click();
+								System.out.println("click on OK");
+							} else {
+								System.out.println("no teamleader displayed");
 								
 							}
+							
 						}
 						
 						
@@ -108,6 +156,13 @@ public class ProfilePersmission extends baseClass_M{
 					}else {
 						System.out.println("No Rows are present");
 					}
+					
+					Thread.sleep(2000);
+					m.getManagerSection().click();
+					
+					Thread.sleep(1000);
+					logoutPage lo=new logoutPage(driver);
+					lo.logout(driver, "Yes");
 				}
 	}
 }

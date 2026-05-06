@@ -15,7 +15,7 @@ public class TeamLeadSection {
 	@FindBy(xpath = "//span[text()=\"Sent Profile\"]")
 	private WebElement sentProfile;
 	
-	@FindBy(xpath = "//span[text()=\"Update Response\"]")
+	@FindBy(xpath = "//span[text()=\"Interview Feedback\"]")
 	private WebElement updateResponse;
 	
 	@FindBy(xpath = "//span[text()=\"Shared Profiles\"]")

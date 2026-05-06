@@ -33,7 +33,7 @@ public class sentProfileTestNG extends baseClass_M{
 
 	public WebDriver sdriver;
 	
-	@Test(enabled = false)
+	@Test(enabled = true)
 	public void sentProfile() throws IOException, InterruptedException {
 		
 		// TODO Auto-generated constructor stub
@@ -76,7 +76,7 @@ public class sentProfileTestNG extends baseClass_M{
 					wait.until(ExpectedConditions.visibilityOf(m.getManagerSection()));
 					m.getManagerSection().click();
 					m.getSentProfile().click();
-					
+					Thread.sleep(1000);
 					
 					WebElement rows = driver.findElement(By.xpath("//table[@class=\"attendance-table\"]/tbody/tr[2]"));
 					if (rows.isDisplayed()) {
@@ -89,7 +89,7 @@ public class sentProfileTestNG extends baseClass_M{
 						System.out.println("STATUS BEFORE PROFILE SENT :"+status_beforeUpdate);
 						
 						//click on share button
-						WebElement share = driver.findElement(By.className("SCE-share-btn"));
+						WebElement share = driver.findElement(By.xpath("//button[@class=\"SCE-share-btn\"][2]"));
 						share.click();
 						
 						//click on selectAll check box
@@ -277,7 +277,7 @@ public class sentProfileTestNG extends baseClass_M{
 						
 						
 						//click on share button
-						WebElement share = driver.findElement(By.className("SCE-share-btn"));
+						WebElement share = driver.findElement(By.xpath("//button[@class=\"SCE-share-btn\"][2]"));
 						share.click();
 						
 						//click on selectAll check box
@@ -339,9 +339,9 @@ public class sentProfileTestNG extends baseClass_M{
 //								System.out.println("data send successfully");
 //							}
 							
-							//wait.until(ExpectedConditions.invisibilityOfElementLocated(By.xpath("//div[@class=\"loader-container\"]")));
+							wait.until(ExpectedConditions.invisibilityOfElementLocated(By.xpath("//div[@class=\"loader-container\"]")));
 							
-							wait.until(driver -> (Boolean) js.executeScript("return document.querySelector('.loader-container') === null;"));
+						//	wait.until(driver -> (Boolean) js.executeScript("return document.querySelector('.loader-container') === null;"));
 						
 							
 							WebElement toastmsg =driver.findElement(By.xpath("//div[@class=\"Toastify__toast-body\"]"));
@@ -431,7 +431,7 @@ public class sentProfileTestNG extends baseClass_M{
 	
 			
 			
-				@Test(enabled = true)
+				@Test(enabled = false)
 				public void sentProfileUpdateResponse() throws IOException, InterruptedException {
 				
 					// TODO Auto-generated constructor stub

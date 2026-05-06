@@ -133,12 +133,16 @@ public class AddCandidateTestNG extends baseClass{
 				String OFFER_LETTER = eu.getDataFromExcel("src\\test\\resources\\Excel.xlsx", "AddCandidate", 1, 17);
 				String STATUS_TYPE = eu.getDataFromExcel("src\\test\\resources\\Excel.xlsx", "AddCandidate", 1, 18);
 				String CURRENTLY_WORKING=eu.getDataFromExcel("src\\test\\resources\\Excel.xlsx", "AddCandidate", 1, 22);
-				
+				String SKILLS=eu.getDataFromExcel("src\\test\\resources\\Excel.xlsx", "AddCandidate", 1, 23);
 				
 				
 				//Scroll up to name field
 				WebElement name = driver.findElement(By.name("recruiterName"));
-				js.executeScript("arguments[0].scrollIntoView();", name);
+				//js.executeScript("arguments[0].scrollIntoView();", name);
+				
+				//full top
+				js.executeScript("window.scrollTo(0, 0);");
+
 				
 				//enter candidateName and candidateEmail
 			    AddCandidate ac=new AddCandidate(driver);
@@ -147,7 +151,16 @@ public class AddCandidateTestNG extends baseClass{
 			    
 			    //enter candidate contact number
 				//driver.findElement(By.cssSelector("input[name=\"contactNumber\"]")).sendKeys(CONTACT);
-				
+			    
+			    //enter skills
+			    Thread.sleep(1000);
+			    WebElement skill = driver.findElement(By.xpath("(//div[@class=\"setRequiredStarDiv\"])[4]//div//div//span/span"));
+			    js.executeScript("arguments[0].click();",skill);
+			    Thread.sleep(500);
+			    WebElement active = driver.switchTo().activeElement();
+			    active.sendKeys(SKILLS);
+			    
+			    
 				//Source name select DropDown
 			    Thread.sleep(1000);
 			    WebElement sourceName = driver.findElement(By.name("sourceName"));
@@ -261,8 +274,9 @@ public class AddCandidateTestNG extends baseClass{
 			   		
 			   		//communication rating
 			   		//WebElement communication = driver.findElement(By.name("communicationRating"));
-			   		WebElement communication = driver.findElement(By.cssSelector(".plain-input.setwidthandmarginforratings"));
-			   		communication.sendKeys(COMMUNICATION);
+			   		WebElement comm_Rating=driver.findElement(By.xpath("(//div[@class=\"setRequiredStarDiv\"])[15]/select"));
+					Thread.sleep(1000);
+					wdu.handleDropdown(comm_Rating, COMMUNICATION);
 			   	
 			   	//extract only number from current ctc
 			   	    Pattern pattern = Pattern.compile("(\\d+)\\.?(\\d+)?");
@@ -389,7 +403,7 @@ public class AddCandidateTestNG extends baseClass{
 				String EXPECTED_CTC = eu.getDataFromExcel("src\\test\\resources\\Excel.xlsx", "AddCandidate", 1, 16);
 				String OFFER_LETTER = eu.getDataFromExcel("src\\test\\resources\\Excel.xlsx", "AddCandidate", 1, 17);
 				String STATUS_TYPE = eu.getDataFromExcel("src\\test\\resources\\Excel.xlsx", "AddCandidate", 1, 18);
-				
+				String SKILLS=eu.getDataFromExcel("src\\test\\resources\\Excel.xlsx", "AddCandidate", 1, 23);
 				
 				//Scroll up to name field
 				WebElement name = driver.findElement(By.name("recruiterName"));
@@ -402,6 +416,14 @@ public class AddCandidateTestNG extends baseClass{
 			    
 			    //enter candidate contact number
 				//driver.findElement(By.cssSelector("input[name=\"contactNumber\"]")).sendKeys(CONTACT);
+			    
+			    //enter skills
+			    Thread.sleep(1000);
+			    WebElement skill = driver.findElement(By.xpath("(//div[@class=\"setRequiredStarDiv\"])[4]//div//div//span/span"));
+			    js.executeScript("arguments[0].click();",skill);
+			    Thread.sleep(500);
+			    WebElement active = driver.switchTo().activeElement();
+			    active.sendKeys(SKILLS);
 				
 				  //Source name select DropDown
 			    Thread.sleep(1000);
@@ -581,7 +603,7 @@ public class AddCandidateTestNG extends baseClass{
 							String STATUS_TYPE = eu.getDataFromExcel("src\\test\\resources\\Excel.xlsx", "AddCandidate", 3, 18);
 							String DOB=eu.getDataFromExcel("src\\test\\resources\\Excel.xlsx", "AddCandidate", 3, 19);
 							String CURRENTLY_WORKING=eu.getDataFromExcel("src\\test\\resources\\Excel.xlsx", "AddCandidate", 3, 22);
-							
+							String SKILLS=eu.getDataFromExcel("src\\test\\resources\\Excel.xlsx", "AddCandidate", 3, 23);
 							
 							//Scroll up to name field
 							WebElement name = driver.findElement(By.name("recruiterName"));
@@ -594,6 +616,14 @@ public class AddCandidateTestNG extends baseClass{
 						    
 						    //enter candidate contact number
 							//driver.findElement(By.cssSelector("input[name=\"contactNumber\"]")).sendKeys(CONTACT);
+						    
+						  //enter skills
+						    Thread.sleep(1000);
+						    WebElement skill = driver.findElement(By.xpath("(//div[@class=\"setRequiredStarDiv\"])[4]//div//div//span/span"));
+						    js.executeScript("arguments[0].click();",skill);
+						    Thread.sleep(500);
+						    WebElement active = driver.switchTo().activeElement();
+						    active.sendKeys(SKILLS);
 							
 							  //Source name select DropDown
 						    Thread.sleep(1000);
@@ -845,7 +875,7 @@ public class AddCandidateTestNG extends baseClass{
 							String EXPECTED_CTC = eu.getDataFromExcel("src\\test\\resources\\Excel.xlsx", "AddCandidate", 3, 16);
 							String OFFER_LETTER = eu.getDataFromExcel("src\\test\\resources\\Excel.xlsx", "AddCandidate", 3, 17);
 							String STATUS_TYPE = eu.getDataFromExcel("src\\test\\resources\\Excel.xlsx", "AddCandidate", 3, 18);
-							
+							String SKILLS=eu.getDataFromExcel("src\\test\\resources\\Excel.xlsx", "AddCandidate", 3, 23);
 							
 							//Scroll up to name field
 							WebElement name = driver.findElement(By.name("recruiterName"));
@@ -858,6 +888,14 @@ public class AddCandidateTestNG extends baseClass{
 						    
 						    //enter candidate contact number
 							//driver.findElement(By.cssSelector("input[name=\"contactNumber\"]")).sendKeys(CONTACT);
+						    
+						  //enter skills
+						    Thread.sleep(1000);
+						    WebElement skill = driver.findElement(By.xpath("(//div[@class=\"setRequiredStarDiv\"])[4]//div//div//span/span"));
+						    js.executeScript("arguments[0].click();",skill);
+						    Thread.sleep(500);
+						    WebElement active = driver.switchTo().activeElement();
+						    active.sendKeys(SKILLS);
 							
 							  //Source name select DropDown
 						    Thread.sleep(1000);

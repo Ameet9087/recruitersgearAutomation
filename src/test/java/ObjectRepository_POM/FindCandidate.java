@@ -69,4 +69,9 @@ public class FindCandidate {
 		rejectedCandidate.click();
 		return driver;
 	}
+	public WebDriver masterTracker(WebDriver driver) {
+		masterTracker.click();
+		return driver;
+	}
+	
 }

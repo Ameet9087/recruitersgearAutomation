@@ -61,7 +61,7 @@ public class ActiveTeamMembersTestNG extends baseClass_SU{
 			} else if(homePageUrl_su.equals(URL_su)) {
 				System.out.println("login successfull");
 				
-				
+				Thread.sleep(2000);
 				superuser.getActiveMember().click();
 				
 				List<WebElement> statusList_r  = driver.findElements(By.xpath("//div[@class=\"status-indicator\"]"));

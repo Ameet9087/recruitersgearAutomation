@@ -3,17 +3,17 @@
 <suite name="Failed suite [Default suite]" guice-stage="DEVELOPMENT">
   <test thread-count="5" name="Default test(failed)">
     <classes>
-      <class name="Manager.ProfilePersmission">
+      <class name="recruiter.databaseUpdateNoListTestNG">
         <methods>
-          <include name="sentProfilePermission"/>
           <include name="BM"/>
+          <include name="AccuracyOfCandidateinExcel"/>
+          <include name="AM"/>
           <include name="BS"/>
           <include name="BC"/>
           <include name="AS"/>
           <include name="AC"/>
-          <include name="AM"/>
         </methods>
-      </class> <!-- Manager.ProfilePersmission -->
+      </class> <!-- recruiter.databaseUpdateNoListTestNG -->
     </classes>
   </test> <!-- Default test(failed) -->
 </suite> <!-- Failed suite [Default suite] -->

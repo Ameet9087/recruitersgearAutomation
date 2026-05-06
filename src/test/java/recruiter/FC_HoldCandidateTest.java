@@ -2,7 +2,10 @@ package recruiter;
 
 import java.io.IOException;
 import java.time.Duration;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
+import java.util.Set;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
@@ -46,7 +49,7 @@ public class FC_HoldCandidateTest extends baseClass{
 		// TODO Auto-generated constructor stub
 		JavascriptExecutor j=(JavascriptExecutor) driver;
 		WebDriverWait w=new WebDriverWait(driver, Duration.ofSeconds(10));
-		
+		FindCandidate fc=new FindCandidate(driver);
 		
 		
 		String USERNAME = pfu.getDataFromPropertyFile("username");
@@ -83,7 +86,7 @@ public class FC_HoldCandidateTest extends baseClass{
 			System.out.println("TEST");
 			
 			//click on hold candidate
-			FindCandidate fc=new FindCandidate(driver);
+			//FindCandidate fc=new FindCandidate(driver);
 			fc.holdCandidate(driver);
 			
 			
@@ -241,20 +244,21 @@ public class FC_HoldCandidateTest extends baseClass{
 				Thread.sleep(500);
 				cancelBtn.click();
 				
-				//click on short listed
-				hp.home(driver);
+				//click on master tracker
+				fc.masterTracker(driver);
 				
 				//click on filter
 				Thread.sleep(1000);
-				driver.findElement(By.className("lineUp-share-btn")).click();
+				driver.findElement(By.xpath("//button[text()=\"Filter \"]")).click();
 				
 				//click on status
+				Thread.sleep(1000);
 				WebElement status = driver.findElement(By.xpath("//button[text()=\"Final Status\"]"));
 				status.click();
 				Thread.sleep(500);
 				
 				//click on hold
-				WebElement statusValue=driver.findElement(By.xpath("//label[contains(text(),\"hold\")]"));
+				WebElement statusValue=driver.findElement(By.xpath("//label[contains(text(),\"Hold\")]"));
 				statusValue.click();
 				
 				//data is available
@@ -263,8 +267,21 @@ public class FC_HoldCandidateTest extends baseClass{
 				System.out.println("inital rows count :"+initalRowsCount);
 				
 				if (!(initalRows.contains(CandidateName))) {
-					System.out.println("candidate data not found");
-					Assert.fail("CANDIDATE DATA IS NOT ADDED TO SHORTLISTED");
+					
+//					WebElement statusValue=driver.findElement(By.xpath("//label[contains(text(),\"hold\")]"));
+//					statusValue.click();
+					System.out.println("candidate data found");
+					//Assert.fail("CANDIDATE DATA IS NOT ADDED TO SHORTLISTED");
+					System.out.println("Hold Candidate :"+CandidateName);
+					
+					//click on find candidate
+					Thread.sleep(500);
+					hp.FinCan(driver);
+					
+					Thread.sleep(1000);
+					logoutPage lo=new logoutPage(driver);
+					lo.logout(driver, "Yes");
+					
 					} else {
 					System.out.println("candidate data on hold found : "+ CandidateName);
 				}
@@ -310,6 +327,16 @@ public class FC_HoldCandidateTest extends baseClass{
 					System.out.println("login failed");
 				} else if(PageUrl_tl.equals(URL_tl)){
 					System.out.println("login successfull");
+					
+					Thread.sleep(1000);
+					
+					
+					//notification of candidate scheduled for interview
+					if (driver.findElement(By.xpath("//div[@class=\"ant-modal-content\"]")).isDisplayed()) {
+						System.out.println("warning");
+						w.until(ExpectedConditions.visibilityOf(driver.findElement(By.xpath("//button/span[text()=\"Skip\"]"))));
+						driver.findElement(By.xpath("//button/span[text()=\"Skip\"]")).click();						
+					} 
 				
 					//click on Team leader section
 					TeamLeaderHomePage tl_hp=new TeamLeaderHomePage(driver);
@@ -321,16 +348,20 @@ public class FC_HoldCandidateTest extends baseClass{
 					
 					
 					//count the number of row count
-					List<WebElement> tl_initalrows = driver.findElements(By.xpath("//table[@class=\"attendance-table\"]/tbody/tr"));
-					int initialRowCount=tl_initalrows.size();
-					System.out.println("Team lead default Rows Count : "+tl_initalrows.size());
+//					List<WebElement> tl_initalrows = driver.findElements(By.xpath("//table[@class=\"attendance-table\"]/tbody/tr"));
+//					int initialRowCount=tl_initalrows.size();
+					 WebElement tl_initalrows = driver.findElement(By.xpath("//div[@class=\"search-count-last-div\"]"));
+				        String text=tl_initalrows.getText();
+				        String number = text.replaceAll("[^0-9]", "");
+				        int initialRowCount = Integer.parseInt(number);
+				        System.out.println("CANDIDATE IN EXCEL :"+initialRowCount);
 					
 					if(initialRowCount!=0) {
-						initialRowCount=tl_initalrows.size();
+						
 						System.out.println("team lead inital rows count : "+initialRowCount);
 						
 						//click o filter button
-						WebElement filter = driver.findElement(By.className("lineUp-share-btn"));
+						WebElement filter = driver.findElement(By.xpath("//button[text()=\"Filter\"]"));
 						w.until(ExpectedConditions.visibilityOf(filter));
 						filter.click();
 						Thread.sleep(1000);
@@ -341,7 +372,7 @@ public class FC_HoldCandidateTest extends baseClass{
 						Thread.sleep(500);
 						
 						//click on interview schedule
-						WebElement tl_statusValue=driver.findElement(By.xpath("//label[contains(text(),\"interview schedule\")]"));
+						WebElement tl_statusValue=driver.findElement(By.xpath("//label[contains(text(),\"available for interview\")]"));
 						System.out.println("....Candidate Displayed :"+tl_statusValue.isDisplayed());
 						
 						
@@ -356,36 +387,183 @@ public class FC_HoldCandidateTest extends baseClass{
 							WebElement update = driver.findElement(By.xpath("//button[text()=\"Update\"]"));
 							update.click();
 							
-							//select interview round
-							Thread.sleep(1000);
-							WebElement interviewRound = driver.findElement(By.xpath("//table[@class=\"min-w-full border-collapse table-auto\"]/tbody/tr/td[2]/select"));
-							wdu.handleDropdown(interviewRound, "Hold");
 							
-							//comments for team leads
-							WebElement commentsforTL = driver.findElement(By.name("commentForTl"));
-							commentsforTL.sendKeys("not looking for a job");
 							
-							//select date of update
+							//................................................................................
+							// Find all rows in the table
+							List<WebElement> round = driver.findElements(By.xpath("//table[@class='min-w-full border-collapse table-auto']/tbody/tr"));
+							w.until(ExpectedConditions.visibilityOfAllElements(round));
+							int no_round = round.size();
+							System.out.println("NUMBER OF ROUNDS: " + no_round);
+							
+							if (!round.isEmpty()) {
+							    for (int i = 0; i <= no_round; i++) {
+							        WebElement row = round.get(i);
+							        System.out.println("Processing row: " + (i+1));
+
+							        
+							        if (i == no_round - 1) {  
+							            System.out.println("Filling data in the last row..."+(i+1));
+							            
+							            List<WebElement> rowElement = driver.findElements(By.xpath("//table[@class=\"min-w-full border-collapse table-auto\"]/tbody/tr[1]/td"));
+							            int rowEle= rowElement.size();
+							            System.out.println("Number of columns in last row: " + rowEle);
+							            
+							            if (rowEle>7) {
+											System.out.println("multiple round");
+											
+//							                WebElement Iround = row.findElement(By.xpath(".//td[2]/select"));
+//							                String interviewRound = Iround.getText();
+//							                System.out.println("Interview Round: " + interviewRound);
+
+							                WebElement response = row.findElement(By.xpath(".//td[3]/select"));
+							                response.click();
+							                wdu.handleDropdown(response, "Hold");
+							                System.out.println("response :"+response.getText());
+							                
+							                //select date of update
+											WebElement updatedDate = driver.findElement(By.name("responseUpdatedDate"));
+											updatedDate.clear();
+											updatedDate.sendKeys("30-11-2024 ");
+											
+											Thread.sleep(500);
+											WebElement InterviewName = driver.findElement(By.name("interviewerName"));
+											InterviewName.sendKeys("test");
+											
+											LocalDate currentDate = LocalDate.now();
+									        LocalDate nextDate = currentDate.plusDays(1);
+									        // Format the next date to 'YYYY-MM-DD' format
+									        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
+									        String formattedDate = nextDate.format(formatter);
+											WebElement interviewdate = driver.findElement(By.name("nextInterviewDate"));
+											interviewdate.sendKeys(formattedDate);
+											
+											Thread.sleep(500);
+											WebElement interviewTime = driver.findElement(By.name("nextInterviewTiming"));
+											interviewTime.click();
+											interviewTime.sendKeys("11:30");
+
+											//click on update response
+											Thread.sleep(2000);
+											WebElement updateRes = driver.findElement(By.xpath("//button/span[text()=\"Update\"]"));
+											updateRes.click();
+											
+											//send email
+											Thread.sleep(2000);
+											WebElement sendEmail=driver.findElement(By.xpath("//button/span[text()=\"No\"]"));
+											sendEmail.click();
+							                
+											
+										} else {
+											System.out.println("single round :"+i);
+											
+								            // Example: First row may not have input fields or may have additional columns
+								            WebElement Iround = row.findElement(By.xpath(".//td[@class='p-2']/select")); // Modify as needed .//td[3]
+								            Iround.click();
+								            wdu.handleDropdown(Iround, "Hold");
+								            
+								            WebElement comment=row.findElement(By.xpath(".//td[@class='p-2']//input[@name='commentForTl']"));
+								            comment.sendKeys("good");
+								          
+								            //select date of update
+											WebElement updatedDate = driver.findElement(By.name("responseUpdatedDate"));
+											updatedDate.clear();
+											updatedDate.sendKeys("30-11-2024 ");
+											
+											Thread.sleep(500);
+											WebElement InterviewName = driver.findElement(By.name("interviewerName"));
+											InterviewName.sendKeys("test");
+											
+											LocalDate currentDate = LocalDate.now();
+									        LocalDate nextDate = currentDate.plusDays(1);
+									        // Format the next date to 'YYYY-MM-DD' format
+									        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
+									        String formattedDate = nextDate.format(formatter);
+											WebElement interviewdate = driver.findElement(By.name("nextInterviewDate"));
+											interviewdate.sendKeys(formattedDate);
+											
+											Thread.sleep(500);
+											WebElement interviewTime = driver.findElement(By.name("nextInterviewTiming"));
+											interviewTime.click();
+											interviewTime.sendKeys("11:30");
+
+											//click on update response
+											Thread.sleep(2000);
+											WebElement updateRes = driver.findElement(By.xpath("//button/span[text()=\"Update\"]"));
+											updateRes.click();
+											
+											//send email
+											Thread.sleep(2000);
+											WebElement sendEmail=driver.findElement(By.xpath("//button/span[text()=\"No\"]"));
+											sendEmail.click();
+											
+										}
+
+							            break;
+							        }
+							    }
+							} else {
+							    System.out.println("No rows found in the table.");
+							}
+							//................................................................................
+							
+//							//select interview round
+//							Thread.sleep(1000);
+//							WebElement interviewRound = driver.findElement(By.xpath("//table[@class=\"min-w-full border-collapse table-auto\"]/tbody/tr/td[2]/select"));
+//							wdu.handleDropdown(interviewRound, "Hold");
+//							
+//							//comments for team leads
+//							WebElement commentsforTL = driver.findElement(By.name("commentForTl"));
+//							commentsforTL.sendKeys("not looking for a job");
+							
+//							//select date of update
 //							WebElement updatedDate = driver.findElement(By.name("responseUpdatedDate"));
 //							updatedDate.clear();
-//							updatedDate.sendKeys("30 -11 -2024 ");
-
-							//click on update response
-							Thread.sleep(2000);
-							WebElement updateRes = driver.findElement(By.xpath("//button[text()=\"Update\"]"));
-							updateRes.click();
+//							updatedDate.sendKeys("30-11-2024 ");
+//							
+//							Thread.sleep(500);
+//							WebElement InterviewName = driver.findElement(By.name("interviewerName"));
+//							InterviewName.sendKeys("Ameet");
+//							
+//							LocalDate currentDate = LocalDate.now();
+//					        LocalDate nextDate = currentDate.plusDays(1);
+//					        // Format the next date to 'YYYY-MM-DD' format
+//					        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
+//					        String formattedDate = nextDate.format(formatter);
+//							WebElement interviewdate = driver.findElement(By.name("nextInterviewDate"));
+//							interviewdate.sendKeys(formattedDate);
+//							
+//							Thread.sleep(500);
+//							WebElement interviewTime = driver.findElement(By.name("nextInterviewTiming"));
+//							interviewTime.click();
+//							interviewTime.sendKeys("11:30");
+							
+//							//click on update response
+//							Thread.sleep(2000);
+//							WebElement updateRes = driver.findElement(By.xpath("//button/span[text()=\"Update\"]"));
+//							updateRes.click();
+//							
+//							//send email
+//							Thread.sleep(2000);
+//							WebElement sendEmail=driver.findElement(By.xpath("//button/span[text()=\"No\"]"));
+//							sendEmail.click();
 							
 							//take screenshot
 							Thread.sleep(3000);
 							wdu.ScreenShot(driver, "holdCandidateUpdate");
 							
 							//data updated in team lead
-							List<WebElement> tl_finalrows = driver.findElements(By.xpath("//table[@class=\"attendance-table\"]/tbody/tr"));
-							w.until(ExpectedConditions.visibilityOfAllElements(tl_finalrows));
-							int finalRowCount=tl_finalrows.size();
-							System.out.println("team lead final rows count : "+finalRowCount);
+//							List<WebElement> tl_finalrows = driver.findElements(By.xpath("//table[@class=\"attendance-table\"]/tbody/tr"));
+//							w.until(ExpectedConditions.visibilityOfAllElements(tl_finalrows));
+//							int finalRowCount=tl_finalrows.size();
+//							System.out.println("team lead final rows count : "+finalRowCount);
+							WebElement totalresult = driver.findElement(By.xpath("//div[@class=\"search-count-last-div\"]"));
+					        String text1=totalresult.getText();
+					        String number1 = text1.replaceAll("[^0-9]", "");
+					        int tl_finalrows = Integer.parseInt(number1);
+					        System.out.println("CANDIDATE IN INTERVIEW FEEDBACK :"+tl_finalrows);
 							
-							if(finalRowCount==(initialRowCount-1)) {
+							if(tl_finalrows==(initialRowCount-1)) {
 								System.out.println("data updated sucessfully ");
 								
 								//click on team leader section

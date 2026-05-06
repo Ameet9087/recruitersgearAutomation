@@ -49,6 +49,7 @@ public class ShortListedTestNG extends baseClass {
 		String PASSWORD = pfu.getDataFromPropertyFile("not_password");
 		String URL=pfu.getDataFromPropertyFile("not_url");
 		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+		JavascriptExecutor js = (JavascriptExecutor) driver;
 		
 		
 		RecruiterGear r = new RecruiterGear(driver);
@@ -133,7 +134,22 @@ public class ShortListedTestNG extends baseClass {
 					}
 				
 				String jobId = driver.findElement(By.name("requirementId")).getAttribute("value");
-				System.out.println(eu.writeDataInExcel("shortlisted",1, 5, jobId));;
+				System.out.println(eu.writeDataInExcel("shortlisted",1, 5, jobId));
+				
+				
+				Thread.sleep(1000);
+			    List<WebElement> get_skill = driver.findElements(By.xpath("//span[@class=\"ant-select-selection-item-content\"]"));	
+			    String texts = "";
+			    for (WebElement el : get_skill) {
+			    	if (!texts.isEmpty()) {
+			            texts += ", ";
+			        }
+			        texts += el.getText();
+
+			    }
+			    System.out.println("texts :"+texts);
+			    eu.writeDataInExcel("shortlisted",1, 28, texts);
+				
 				
 				String company=driver.findElement(By.id("requirementCompany")).getAttribute("value");
 				eu.writeDataInExcel("shortlisted",1, 6, company);
@@ -264,6 +280,7 @@ public class ShortListedTestNG extends baseClass {
 				String FINALSTATUS = eu.getDataFromExcel("src\\test\\resources\\Excel.xlsx", "shortlisted", 2, 25);
 				String INTERVIEWDATE = eu.getDataFromExcel("src\\test\\resources\\Excel.xlsx", "shortlisted", 2, 26);
 				String INTERVIEWTIME = eu.getDataFromExcel("src\\test\\resources\\Excel.xlsx", "shortlisted", 2, 27);
+				String SKILLS = eu.getDataFromExcel("src\\test\\resources\\Excel.xlsx", "shortlisted", 2, 28);
 				
 				
 				//............UPDATE DATA IN THE FIELD FROM EXCEL SHEET...............
@@ -338,6 +355,15 @@ public class ShortListedTestNG extends baseClass {
 					gen1.click();
 				}
 				
+				
+				Thread.sleep(1000);
+			    WebElement skill = driver.findElement(By.xpath("(//div[@class=\"setDisplayFlexForUpdateForm\"])[4]//div//div//span/span"));
+			    js.executeScript("arguments[0].click();",skill);
+			    Thread.sleep(500);
+			    WebElement active = driver.switchTo().activeElement();
+			    active.sendKeys(SKILLS);
+				
+				
 				System.out.println("//..........4........");
 				
 				WebElement call_Summary=driver.findElement(By.name("lineUp.feedBack"));
@@ -393,7 +419,7 @@ public class ShortListedTestNG extends baseClass {
 				notice_Period.sendKeys(NOTICEPERIOD);
 				
 				
-				WebElement comm_Rating=driver.findElement(By.xpath("(//div[@class=\"setDisplayFlexForUpdateForm\"])[14]/select"));
+				WebElement comm_Rating=driver.findElement(By.xpath("(//div[@class=\"setDisplayFlexForUpdateForm\"])[15]/select"));
 				Thread.sleep(1000);
 				wdu.handleDropdown(comm_Rating, COMMRATING);
 				
@@ -483,7 +509,7 @@ public class ShortListedTestNG extends baseClass {
 						break;
 					}
 				}
-				JavascriptExecutor js = (JavascriptExecutor) driver;
+//				JavascriptExecutor js = (JavascriptExecutor) driver;
 				
 				if (anyDisplayed) {
 					WebElement help = driver.findElement(By.className("update-tracker-popup-open-btn"));
@@ -495,9 +521,11 @@ public class ShortListedTestNG extends baseClass {
 					WebElement update_data = driver.findElement(By.xpath("//button[text()=\"Update Data\"]"));
 					update_data.click();
 					
+					System.out.println("clicked on update data");
 					//driver.findElement(By.className("ant-checkbox-input")).click();
 					driver.findElement(By.xpath("//button[text()=\"Save\"]")).click();
 					
+					System.out.println("clicked on save");
 					Thread.sleep(1300);
 					wdu.ScreenShot(driver, "SC_updated");
 				}

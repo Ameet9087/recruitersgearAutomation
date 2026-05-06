@@ -64,19 +64,25 @@ public class baseClass extends listenerImplementation{
 		String URL = pfu.getDataFromPropertyFile("updatedUrl");
 		String BROWSER = pfu.getDataFromPropertyFile("browser");
 		
-		if (BROWSER.equals("chrome")) {
-			 driver=new ChromeDriver();
-		} else if(BROWSER.equals("Edge")){
-		     driver=new EdgeDriver();
-		}else {
-			 driver=new FirefoxDriver();
+		try {
+		    if (BROWSER.equalsIgnoreCase("chrome")) {
+		        driver = new ChromeDriver();
+		    } else if (BROWSER.equalsIgnoreCase("edge")) {
+		        driver = new EdgeDriver();
+		    } else {
+		        driver = new FirefoxDriver();
+		    }
+
+		    wdu.maximize(driver);
+		    wdu.implicitWait(driver);
+		    driver.get(URL);
+		    sdriver = driver;
+		    System.out.println("before class");
+
+		} catch (Exception e) {
+		    System.out.println("❌ Failed to launch the browser: " + BROWSER);
+		    e.printStackTrace();
 		}
-	
-		wdu.maximize(driver);
-		wdu.implicitWait(driver);
-		driver.get(URL);
-		sdriver=driver;
-		System.out.println("before class");
 	}
 	
 	@BeforeMethod			//login to the application
